@@ -1,0 +1,10 @@
+{% extends 'sanguches/base.html' %}
+
+{% block content %}
+<h2>Crear Ingrediente</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}

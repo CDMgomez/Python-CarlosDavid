@@ -1,0 +1,59 @@
+{% extends 'sanguches/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-title text-center mb-4">
+      <h2>Buscar producto</h2>
+      <p>Encontrá tu sándwich favorito</p>
+    </div>
+
+    <!-- FORMULARIO -->
+    <form method="get" class="text-center mb-5">
+      <input
+        type="text"
+        name="q"
+        placeholder="Ej: BBQ, Clásico..."
+        class="form-control d-inline-block w-50"
+        value="{{ request.GET.q }}"
+      >
+      <button type="submit" class="btn btn-primary mt-3">
+        Buscar
+      </button>
+    </form>
+
+    <!-- RESULTADOS -->
+    {% if resultados %}
+      <div class="row gy-4">
+        {% for producto in resultados %}
+          <div class="col-lg-6">
+            <div class="menu-item d-flex align-items-center gap-4">
+
+              <img
+                src="{% static 'sanguches/assets/img/restaurant/main-1.webp' %}"
+                class="menu-img img-fluid rounded-3"
+                alt="producto">
+
+              <div class="menu-content">
+                <h5>{{ producto.nombre }}</h5>
+                <p>{{ producto.descripcion }}</p>
+                <div class="price">$ {{ producto.precio }}</div>
+              </div>
+
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      {% if request.GET.q %}
+        <p class="text-center">No se encontraron productos.</p>
+      {% endif %}
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

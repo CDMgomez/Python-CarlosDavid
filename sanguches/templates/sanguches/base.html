@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}DavidComidas{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="{% static 'sanguches/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'sanguches/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'sanguches/assets/vendor/aos/aos.css' %}" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link href="{% static 'sanguches/assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ======= HEADER ======= -->
+<header id="header" class="header fixed-top">
+  <div class="container d-flex align-items-center justify-content-between">
+
+    <a href="{% url 'inicio' %}" class="logo d-flex align-items-center">
+      <i class="bi bi-burger fs-3 me-2"></i>
+      <span>DavidComidas</span>
+    </a>
+
+    <nav id="navbar" class="navbar">
+      <ul>
+  <li><a href="{% url 'inicio' %}">Inicio</a></li>
+  <li><a href="#menu">Menú</a></li>
+  <li><a href="{% url 'buscar_producto' %}">Buscar</a></li>
+  <li><a href="{% url 'crear_pedido' %}">Hacer pedido</a></li>
+</ul>
+      <i class="bi bi-list mobile-nav-toggle"></i>
+    </nav>
+
+  </div>
+</header>
+<!-- ======= FIN HEADER ======= -->
+
+<main id="main" class="mt-5 pt-5">
+  {% block content %}
+  {% endblock %}
+</main>
+
+<!-- Vendor JS -->
+<script src="{% static 'sanguches/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'sanguches/assets/vendor/aos/aos.js' %}"></script>
+
+<!-- Main JS -->
+<script src="{% static 'sanguches/assets/js/main.js' %}"></script>
+
+</body>
+</html>

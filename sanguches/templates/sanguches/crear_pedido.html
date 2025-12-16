@@ -1,0 +1,40 @@
+{% extends 'sanguches/base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+  <h2>Hacer pedido</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" name="nombre_cliente" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Contacto</label>
+      <input type="text" name="contacto" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Producto</label>
+      <select name="producto" class="form-control" required>
+        {% for producto in productos %}
+          <option value="{{ producto.id }}">{{ producto.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Comentario</label>
+      <textarea name="comentario" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      Enviar pedido
+    </button>
+  </form>
+</div>
+
+{% endblock %}

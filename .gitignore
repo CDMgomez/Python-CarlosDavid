@@ -1,0 +1,19 @@
+# Entorno virtual
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Base de datos local
+db.sqlite3
+
+# Variables de entorno
+.env
+
+# Archivos estáticos pesados (vendor, bootstrap, etc.)
+sanguches/static/sanguches/assets/vendor/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
